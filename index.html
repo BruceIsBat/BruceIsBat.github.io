@@ -1,0 +1,3191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ibrahim Keji Awotedu | Industrial &amp; Production Engineering × Applied AI/ML</title>
+  <meta name="description" content="Ibrahim Keji Awotedu: Industrial & Production Engineering × Applied AI/ML. Finding the slow, fragile parts of physical and data systems and fixing them, with receipts.">
+  <meta name="theme-color" content="#06080C">
+
+  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM: FUTURISTIC ENGINEERING INTELLIGENCE PLATFORM
+       Industrial & Production Engineering (Amber) × Applied AI/ML (Cyan)
+       ========================================================================== */
+    :root {
+      --bg-void: #06080C;
+      --bg-base: #0B0F17;
+      --bg-surface: #111827;
+      --bg-glass: rgba(15, 21, 34, 0.72);
+      --bg-glass-strong: rgba(11, 15, 23, 0.88);
+
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.28);
+
+      --text-primary: #F1F5F9;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+
+      /* Three Disciplined Accents */
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-glow: rgba(245, 158, 11, 0.35);
+
+      --cyan: #22D3EE;
+      --cyan-soft: rgba(34, 211, 238, 0.12);
+      --cyan-glow: rgba(34, 211, 238, 0.32);
+
+      --violet: #A78BFA;
+      --violet-soft: rgba(167, 139, 250, 0.14);
+
+      --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 9999px;
+      --max-w: 1180px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(65rem 36rem at 12% -8%, rgba(245, 158, 11, 0.08), transparent 60%),
+        radial-gradient(60rem 36rem at 88% 4%, rgba(34, 211, 238, 0.09), transparent 58%),
+        radial-gradient(50rem 30rem at 50% 45%, rgba(167, 139, 250, 0.05), transparent 65%),
+        linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+      background-attachment: fixed;
+    }
+
+    .mono { font-family: var(--font-mono); }
+    .display { font-family: var(--font-display); }
+    .muted { color: var(--text-secondary); }
+    .amber { color: var(--amber); }
+    .cyan { color: var(--cyan); }
+    .violet { color: var(--violet); }
+    .hidden { display: none !important; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Accessibility */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--amber);
+      color: #06080C;
+      padding: 0.75rem 1.1rem;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      z-index: 2000;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      left: 1rem;
+      top: 1rem;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 3px;
+    }
+
+    /* ==========================================================================
+       FLOATING GLASSMORPHIC PILL NAVIGATION
+       ========================================================================== */
+    .nav-wrapper {
+      position: fixed;
+      top: 1rem;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      padding: 0 1rem;
+      pointer-events: none;
+    }
+
+    .floating-nav {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      width: 100%;
+      max-width: 960px;
+      padding: 0.5rem 0.75rem 0.5rem 1rem;
+      background: var(--bg-glass-strong);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0.35rem 0.4rem;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .brand-pulse {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--amber), var(--cyan));
+      box-shadow: 0 0 10px var(--cyan-glow);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .nav-link {
+      background: none;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 0.42rem 0.75rem;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      text-decoration: none;
+      transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .nav-link[aria-current="page"] {
+      color: var(--cyan);
+      background: var(--cyan-soft);
+      border-color: rgba(34, 211, 238, 0.3);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .cmd-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.42rem 0.75rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .cmd-trigger:hover {
+      border-color: var(--cyan);
+      background: var(--cyan-soft);
+      color: var(--cyan);
+    }
+
+    .cmd-kbd {
+      padding: 0.08rem 0.35rem;
+      border-radius: 4px;
+      background: rgba(6, 8, 12, 0.8);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.7rem;
+      color: var(--amber);
+    }
+
+    /* ==========================================================================
+       BUTTONS & MAGNETIC MICROINTERACTIONS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.35rem;
+      border-radius: var(--radius-md);
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      color: #06080C;
+      box-shadow: 0 0 24px rgba(245, 158, 11, 0.25);
+    }
+
+    .btn-amber:hover {
+      background: #FBBF24;
+      box-shadow: 0 0 32px rgba(245, 158, 11, 0.42);
+    }
+
+    .btn-glass {
+      background: var(--bg-glass);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-glass:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: var(--cyan-soft);
+    }
+
+    .btn-cyan-soft {
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      border-color: rgba(34, 211, 238, 0.35);
+      padding: 0.65rem 1.1rem;
+      font-size: 0.82rem;
+    }
+
+    .btn-cyan-soft:hover {
+      background: rgba(34, 211, 238, 0.22);
+    }
+
+    /* ==========================================================================
+       IMMERSIVE HERO SECTION + CYBER-PHYSICAL CANVAS
+       ========================================================================== */
+    .hero-section {
+      position: relative;
+      padding: 7.5rem 0 4.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+      overflow: hidden;
+    }
+
+    /* Soft radial vignette behind the hero text column for razor-sharp contrast */
+    .hero-section::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(
+        46rem 30rem at 26% 48%,
+        rgba(6, 8, 12, 0.84) 0%,
+        rgba(6, 8, 12, 0.48) 54%,
+        transparent 80%
+      );
+    }
+
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.58;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: var(--radius-pill);
+      background: rgba(11, 15, 23, 0.85);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      color: var(--text-primary);
+      margin-bottom: 1.5rem;
+    }
+
+    .status-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 10px var(--amber);
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.8rem, 6.2vw, 4.75rem);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-title .accent-num {
+      background: linear-gradient(90deg, var(--amber), var(--cyan));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subline {
+      margin: 1.35rem 0 0;
+      font-size: clamp(1.04rem, 1.8vw, 1.2rem);
+      color: var(--text-secondary);
+      max-width: 56ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 2rem;
+    }
+
+    .hero-philosophy {
+      margin-top: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Hero Telemetry Card ("LIVE SYSTEM RECEIPTS") */
+    .telemetry-card {
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .telemetry-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.85rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+    }
+
+    .telemetry-pill {
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-sm);
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    .hero-curve-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .receipts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.7rem;
+    }
+
+    .receipt-cell {
+      padding: 0.75rem 0.85rem;
+      background: rgba(6, 8, 12, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+    }
+
+    .receipt-val {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    .receipt-lbl {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      margin-top: 0.15rem;
+    }
+
+    /* ==========================================================================
+       SECTIONS & HEADINGS
+       ========================================================================== */
+    .section {
+      padding: 5rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0 0 0.65rem;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.85rem, 3.8vw, 2.75rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      margin: 0;
+      max-width: 44ch;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       SIGNATURE SECTION: INDUSTRIAL × APPLIED AI/ML INTERSECTION BRIDGE
+       ========================================================================== */
+    .bridge-shell {
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+    }
+
+    .bridge-stage {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 140px 1fr;
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    .bridge-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      z-index: 2;
+    }
+
+    .bridge-col-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+
+    .bridge-node {
+      width: 100%;
+      text-align: left;
+      padding: 1rem 1.1rem;
+      background: rgba(6, 8, 12, 0.7);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .bridge-node-title {
+      display: block;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.98rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .bridge-node-meta {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    .bridge-node.amber-node:hover,
+    .bridge-node.amber-node.is-active {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+      box-shadow: 0 0 22px rgba(245, 158, 11, 0.16);
+    }
+
+    .bridge-node.cyan-node:hover,
+    .bridge-node.cyan-node.is-active {
+      border-color: var(--cyan);
+      background: var(--cyan-soft);
+      box-shadow: 0 0 22px rgba(34, 211, 238, 0.16);
+    }
+
+    .bridge-cables-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 280px;
+    }
+
+    .bridge-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .bridge-path {
+      fill: none;
+      stroke: rgba(148, 163, 184, 0.2);
+      stroke-width: 2;
+      transition: stroke 0.25s ease, stroke-width 0.25s ease, filter 0.25s ease;
+    }
+
+    .bridge-path.is-active {
+      stroke: url(#bridgeGrad);
+      stroke-width: 3.2;
+      filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.55));
+    }
+
+    .bridge-note-panel {
+      margin-top: 1.5rem;
+      padding: 1.25rem 1.4rem;
+      background: rgba(6, 8, 12, 0.78);
+      border: 1px solid rgba(167, 139, 250, 0.3);
+      border-left: 3px solid var(--violet);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .bridge-note-text {
+      flex: 1 1 420px;
+    }
+
+    .bridge-note-kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--violet);
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+
+    .bridge-note-body {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text-primary);
+    }
+
+    .bridge-note-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* ==========================================================================
+       SIGNATURE ELEMENT: 9-STATION CYBER-PHYSICAL FACTORY LINE (SVG)
+       ========================================================================== */
+    .factory-shell {
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .factory-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      padding: 0.85rem 1.4rem;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      background: rgba(6, 8, 12, 0.55);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .factory-viewport {
+      padding: 1.5rem 1rem;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .factory-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .factory-track-bg {
+      fill: none;
+      stroke: rgba(148, 163, 184, 0.25);
+      stroke-width: 3;
+    }
+
+    .factory-track-rail {
+      fill: none;
+      stroke: rgba(34, 211, 238, 0.35);
+      stroke-width: 1.5;
+      stroke-dasharray: 6 6;
+    }
+
+    .factory-station { cursor: pointer; }
+    .factory-station:focus { outline: none; }
+
+    .station-ring {
+      fill: #06080C;
+      stroke-width: 2.2;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .station-amber .station-ring { stroke: var(--amber); }
+    .station-cyan .station-ring { stroke: var(--cyan); }
+    .station-dual .station-ring { stroke: var(--violet); }
+
+    .station-amber .station-core { fill: var(--amber); }
+    .station-cyan .station-core { fill: var(--cyan); }
+    .station-dual .station-core { fill: var(--violet); }
+
+    .factory-station.is-active .station-ring,
+    .factory-station:hover .station-ring,
+    .factory-station:focus-visible .station-ring {
+      filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.65));
+    }
+
+    .station-id-text {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      fill: var(--text-secondary);
+    }
+
+    .factory-station.is-active .station-id-text {
+      fill: var(--cyan);
+      font-weight: 600;
+    }
+
+    .station-name-text {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 600;
+      fill: var(--text-primary);
+    }
+
+    .station-metric-text {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      fill: var(--amber);
+    }
+
+    .factory-command-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 1.25rem 1.5rem;
+      background: rgba(6, 8, 12, 0.85);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .cmd-bar-left { flex: 1 1 360px; }
+    .cmd-bar-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.76rem;
+      margin-bottom: 0.35rem;
+    }
+    .cmd-bar-title {
+      margin: 0 0 0.25rem;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .cmd-bar-summary {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      max-width: 64ch;
+    }
+    .cmd-bar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .cmd-bar-kpi {
+      text-align: right;
+    }
+    .cmd-bar-metric {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--amber);
+    }
+    .cmd-bar-metric-lbl {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       FUTURISTIC PROJECT SHOWCASE (9 PROJECTS + SPOTLIGHT CARDS)
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-glass);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--cyan-soft);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .project-card {
+      position: relative;
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      --mx: 50%;
+      --my: 50%;
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(360px circle at var(--mx) var(--my), rgba(34, 211, 238, 0.12), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .project-card:hover::before {
+      opacity: 1;
+    }
+
+    .project-card:hover {
+      border-color: rgba(34, 211, 238, 0.45);
+      transform: translateY(-3px);
+    }
+
+    .project-card.is-hidden {
+      display: none;
+    }
+
+    .project-card-btn {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      padding: 1.4rem;
+      background: none;
+      border: none;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .card-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      width: 100%;
+      margin-bottom: 0.85rem;
+      font-size: 0.74rem;
+    }
+
+    .status-pill {
+      padding: 0.18rem 0.6rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+    }
+
+    .status-pill.is-negative {
+      border-color: rgba(245, 158, 11, 0.6);
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .status-pill.is-ongoing {
+      border-color: rgba(167, 139, 250, 0.55);
+      background: var(--violet-soft);
+      color: var(--violet);
+    }
+
+    .status-pill.is-shipped {
+      border-color: rgba(34, 211, 238, 0.4);
+      background: var(--cyan-soft);
+      color: var(--cyan);
+    }
+
+    .card-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .card-metric {
+      margin: 0.5rem 0 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--amber);
+    }
+
+    .card-summary {
+      margin: 0 0 1.25rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      flex-grow: 1;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .tag-row li {
+      padding: 0.18rem 0.5rem;
+      border-radius: 4px;
+      background: rgba(6, 8, 12, 0.75);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       EXPERIENCE TIMELINE (GLOWING DUAL-DOMAIN)
+       ========================================================================== */
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 1.25rem;
+      padding-left: 1.75rem;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--cyan), var(--violet), var(--amber));
+      opacity: 0.5;
+    }
+
+    .timeline-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 1.5rem;
+      padding: 1.4rem 1.5rem;
+      background: var(--bg-glass);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      transition: border-color 0.2s ease;
+    }
+
+    .timeline-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .timeline-card::before {
+      content: "";
+      position: absolute;
+      left: -1.75rem;
+      top: 1.65rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #06080C;
+      border: 2.5px solid var(--cyan);
+      box-shadow: 0 0 12px var(--cyan-glow);
+    }
+
+    .timeline-card.domain-industrial::before {
+      border-color: var(--amber);
+      box-shadow: 0 0 12px var(--amber-glow);
+    }
+
+    .timeline-card.domain-mentor::before {
+      border-color: var(--violet);
+      box-shadow: 0 0 12px rgba(167, 139, 250, 0.45);
+    }
+
+    .tl-period {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .tl-org {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .tl-role {
+      margin: 0 0 0.4rem;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .tl-desc {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       TOOLING, EDUCATION & CREDENTIALS
+       ========================================================================== */
+    .tooling-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .glass-panel {
+      padding: 1.45rem;
+      background: var(--bg-glass);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .panel-title {
+      margin: 0 0 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .pill-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tech-pill {
+      padding: 0.35rem 0.68rem;
+      border-radius: var(--radius-sm);
+      background: rgba(6, 8, 12, 0.75);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-primary);
+    }
+
+    .credentials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .cred-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .cred-list li {
+      padding-left: 0.8rem;
+      border-left: 2px solid var(--border-strong);
+    }
+
+    .cred-list strong {
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       CONTACT & FOOTER
+       ========================================================================== */
+    .contact-panel {
+      padding: 2.5rem;
+      background: linear-gradient(145deg, rgba(17, 24, 39, 0.85), rgba(6, 8, 12, 0.9));
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 1.75rem;
+    }
+
+    .copy-status {
+      margin: 0.85rem 0 0;
+      min-height: 1.4em;
+      font-size: 0.82rem;
+      color: var(--cyan);
+    }
+
+    .site-footer {
+      padding: 2.25rem 0 3rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--cyan);
+    }
+
+    /* ==========================================================================
+       CASE STUDY FULL-PAGE VIEW
+       ========================================================================== */
+    .case-view {
+      padding: 6.5rem 1.25rem 5rem;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+    }
+
+    .breadcrumb button {
+      background: none;
+      border: none;
+      color: var(--cyan);
+      font: inherit;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .breadcrumb button:hover { text-decoration: underline; }
+
+    .case-kpi-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      margin-top: 2rem;
+      padding: 1.35rem 1.6rem;
+      background: var(--bg-glass);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.35rem;
+      margin-top: 2rem;
+    }
+
+    .case-block-wide {
+      grid-column: 1 / -1;
+    }
+
+    .arch-svg-wrap {
+      padding: 1.25rem;
+      background: rgba(6, 8, 12, 0.8);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+    }
+
+    .bullet-list {
+      margin: 0;
+      padding-left: 1.2rem;
+      color: var(--text-secondary);
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.94rem;
+    }
+
+    .case-pager {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .case-pager button {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      cursor: pointer;
+      padding: 0.35rem 0;
+    }
+
+    .case-pager button:hover { color: var(--cyan); }
+
+    /* ==========================================================================
+       RESUME VIEW
+       ========================================================================== */
+    .resume-view {
+      padding: 6.5rem 1.25rem 5rem;
+    }
+
+    .resume-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .resume-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .resume-contact-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      font-size: 0.82rem;
+    }
+
+    .resume-contact-col a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    .resume-block {
+      margin-top: 2.25rem;
+    }
+
+    .resume-items {
+      display: grid;
+      gap: 1rem;
+    }
+
+    /* ==========================================================================
+       COMMAND PALETTE MODAL (⌘K)
+       ========================================================================== */
+    .cmd-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(6, 8, 12, 0.78);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 12vh 1rem 2rem;
+    }
+
+    .cmd-modal {
+      width: 100%;
+      max-width: 600px;
+      background: #0B0F17;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+      overflow: hidden;
+    }
+
+    .cmd-input-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.95rem 1.15rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .cmd-input {
+      flex: 1;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .cmd-list {
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 0.5rem;
+      list-style: none;
+      margin: 0;
+    }
+
+    .cmd-item-btn {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.7rem 0.85rem;
+      background: none;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .cmd-item-btn:hover,
+    .cmd-item-btn.is-selected {
+      background: var(--cyan-soft);
+      border-color: rgba(34, 211, 238, 0.35);
+      color: var(--cyan);
+    }
+
+    .cmd-item-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE, REDUCED MOTION & PRINT
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .hero-content,
+      .credentials-grid {
+        grid-template-columns: 1fr;
+      }
+      .bridge-stage {
+        grid-template-columns: 1fr;
+      }
+      .bridge-cables-wrap {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .tooling-grid,
+      .case-grid,
+      .timeline-card {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+      .cmd-bar-kpi {
+        text-align: left;
+      }
+      .contact-panel {
+        padding: 1.5rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff !important;
+        color: #111 !important;
+        background-image: none !important;
+      }
+      .nav-wrapper, .site-footer, .resume-toolbar, .cmd-overlay {
+        display: none !important;
+      }
+      .resume-view {
+        padding: 0 !important;
+      }
+      .glass-panel {
+        background: #fff !important;
+        border-color: #cbd5e1 !important;
+      }
+      .muted, .tl-org, .tl-desc, .bullet-list {
+        color: #334155 !important;
+      }
+      .amber, .cyan, .violet {
+        color: #0f172a !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Floating Glassmorphic Pill Navigation -->
+  <div class="nav-wrapper">
+    <header class="floating-nav" role="banner">
+      <button type="button" class="nav-brand" id="nav-home-btn" aria-label="Ibrahim Keji Awotedu Home">
+        <span class="brand-pulse" aria-hidden="true"></span>
+        <span>I. K. AWOTEDU</span>
+      </button>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#intersection" class="nav-link" data-nav="intersection">Intersection</a>
+        <a href="#factory-line" class="nav-link" data-nav="factory-line">Factory Line</a>
+        <a href="#projects" class="nav-link" data-nav="projects">Projects</a>
+        <a href="#experience" class="nav-link" data-nav="experience">Experience</a>
+        <a href="#tooling" class="nav-link" data-nav="tooling">Stack</a>
+        <button type="button" class="nav-link" data-nav="resume" id="nav-resume-btn">Resume</button>
+      </nav>
+
+      <div class="nav-right">
+        <button type="button" class="cmd-trigger" id="cmd-open-btn" aria-label="Open Command Palette">
+          <span>Command</span>
+          <span class="cmd-kbd">⌘K</span>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <main id="main-content">
+    <!-- ====================================================================
+         VIEW 1: MAIN OVERVIEW
+         ==================================================================== -->
+    <div id="view-overview">
+      <!-- 1. IMMERSIVE HERO SECTION -->
+      <section class="hero-section" id="hero" aria-labelledby="hero-heading">
+        <canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+        <div class="container hero-content">
+          <div>
+            <div class="status-badge">
+              <span class="status-badge-dot" aria-hidden="true"></span>
+              <span>INDUSTRIAL &amp; PRODUCTION ENGINEERING × APPLIED AI/ML · EARLY CAREER · OPEN TO JUNIOR &amp; INTERN ROLES</span>
+            </div>
+
+            <h1 id="hero-heading" class="hero-title">
+              12.4 seconds down to <span class="accent-num" id="hero-countdown" data-from="12.4" data-to="0.08">0.08</span>.
+            </h1>
+
+            <p class="hero-subline">
+              I am Ibrahim Keji Awotedu. I combine Industrial &amp; Production Engineering fundamentals with Applied AI/ML to find the slow, fragile parts of physical and data systems and fix them, with receipts.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-amber magnetic" href="mailto:awoteduibrahim@gmail.com?subject=20%20minutes%20with%20our%20slowest%20job">
+                Give me 20 minutes with your slowest job.
+              </a>
+              <a class="btn btn-glass magnetic" href="#factory-line">
+                Inspect the Line →
+              </a>
+            </div>
+
+            <div class="hero-philosophy mono">
+              <span class="amber">No receipts, no claim.</span>
+              <span>·</span>
+              <span>Ogun State / Lagos, Nigeria (WAT, UTC+1)</span>
+            </div>
+          </div>
+
+          <!-- Hero Telemetry Card: LIVE SYSTEM RECEIPTS -->
+          <aside class="telemetry-card" aria-label="Live System Receipts">
+            <div class="telemetry-card-head mono">
+              <span>LIVE SYSTEM RECEIPTS</span>
+              <span class="telemetry-pill">VERIFIED TELEMETRY</span>
+            </div>
+
+            <svg class="hero-curve-svg" viewBox="0 0 400 155" fill="none" role="img" aria-label="Sensor degradation curve approaching 48-hour early anomaly threshold">
+              <line x1="28" y1="16" x2="28" y2="128" stroke="rgba(148,163,184,0.35)" stroke-width="1"/>
+              <line x1="28" y1="128" x2="386" y2="128" stroke="rgba(148,163,184,0.35)" stroke-width="1"/>
+              <line x1="28" y1="44" x2="386" y2="44" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 3"/>
+              <line x1="28" y1="86" x2="386" y2="86" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 3"/>
+
+              <!-- Conformal band -->
+              <path d="M28 112 C100 108, 175 100, 235 78 C285 60, 335 34, 380 16 L380 42 C335 60, 285 84, 235 98 C175 114, 100 120, 28 122 Z" fill="rgba(34,211,238,0.12)"/>
+
+              <!-- 48h Anomaly Threshold -->
+              <line x1="28" y1="56" x2="386" y2="56" stroke="#F59E0B" stroke-width="1.4" stroke-dasharray="5 4"/>
+              <text x="34" y="50" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="8.5">ANOMALY THRESHOLD (48H EARLY FLAG)</text>
+
+              <!-- Degradation Curve -->
+              <path d="M28 117 C100 114, 175 107, 235 88 C285 72, 335 47, 380 28" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round"/>
+
+              <!-- Trigger point -->
+              <line x1="308" y1="56" x2="308" y2="128" stroke="#F59E0B" stroke-width="1" stroke-dasharray="2 2"/>
+              <circle cx="308" cy="56" r="4.5" fill="#06080C" stroke="#F59E0B" stroke-width="2.2"/>
+              <text x="314" y="120" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="8.5">T - 48h</text>
+
+              <text x="28" y="144" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="8">OPERATIONAL CYCLES</text>
+              <text x="336" y="144" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="8">FAILURE</text>
+            </svg>
+
+            <div class="receipts-grid">
+              <div class="receipt-cell">
+                <span class="receipt-val cyan">12.4s -&gt; 0.08s</span>
+                <span class="receipt-lbl">3 GB Pandas to Polars</span>
+              </div>
+              <div class="receipt-cell">
+                <span class="receipt-val amber">48h Early / -12%</span>
+                <span class="receipt-lbl">Failure Flag &amp; Downtime</span>
+              </div>
+              <div class="receipt-cell">
+                <span class="receipt-val amber">+35% Throughput</span>
+                <span class="receipt-lbl">Cassava Sieving DOE + FFT</span>
+              </div>
+              <div class="receipt-cell">
+                <span class="receipt-val violet">Worst of 5</span>
+                <span class="receipt-lbl">XRL-Ops PPO, Reported Anyway</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 2. SIGNATURE SECTION: THE INTERSECTION BRIDGE -->
+      <section class="section" id="intersection" aria-labelledby="intersection-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="kicker violet">01 // Core Identity</p>
+              <h2 id="intersection-heading" class="section-title">The Intersection: Industrial Engineering × Applied AI/ML</h2>
+            </div>
+            <p class="section-desc">
+              Hover or click any pair to trace how Industrial &amp; Production Engineering fundamentals directly shape my ML and data systems.
+            </p>
+          </div>
+
+          <div class="bridge-shell">
+            <div class="bridge-stage" id="bridge-stage">
+              <div class="bridge-col" id="bridge-left-col">
+                <span class="bridge-col-label mono amber">Industrial &amp; Production Engineering</span>
+              </div>
+
+              <div class="bridge-cables-wrap" aria-hidden="true">
+                <svg class="bridge-svg" id="bridge-svg" viewBox="0 0 140 340" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="bridgeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#F59E0B"/>
+                      <stop offset="50%" stop-color="#A78BFA"/>
+                      <stop offset="100%" stop-color="#22D3EE"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+
+              <div class="bridge-col" id="bridge-right-col">
+                <span class="bridge-col-label mono cyan">Applied AI/ML &amp; Data Systems</span>
+              </div>
+            </div>
+
+            <div class="bridge-note-panel" aria-live="polite">
+              <div class="bridge-note-text">
+                <span class="bridge-note-kicker mono" id="bridge-note-kicker">PAIR 01 // BOTTLENECK ANALYSIS × HIGH-THROUGHPUT PIPELINES</span>
+                <p class="bridge-note-body" id="bridge-note-body"></p>
+              </div>
+              <div class="bridge-note-links" id="bridge-note-links"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SIGNATURE ELEMENT: 9-STATION CYBER-PHYSICAL FACTORY LINE -->
+      <section class="section" id="factory-line" aria-labelledby="factory-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="kicker cyan">02 // Cyber-Physical Production Line</p>
+              <h2 id="factory-heading" class="section-title">9 Stations: Built, Stressed, and Measured.</h2>
+            </div>
+            <p class="section-desc">
+              Hover, focus, or tap any station to inspect live telemetry. Activate any station to open its full engineering case study.
+            </p>
+          </div>
+
+          <div class="factory-shell">
+            <div class="factory-legend mono">
+              <span class="legend-item"><span class="legend-dot" style="background: var(--amber);"></span>Industrial / Control / Hardware</span>
+              <span class="legend-item"><span class="legend-dot" style="background: var(--cyan);"></span>Data / Backend / Applied AI</span>
+              <span class="legend-item"><span class="legend-dot" style="background: var(--violet);"></span>Industrial × ML Intersection</span>
+            </div>
+
+            <div class="factory-viewport" id="factory-viewport"></div>
+
+            <div class="factory-command-bar" aria-live="polite">
+              <div class="cmd-bar-left">
+                <div class="cmd-bar-meta mono">
+                  <span class="cyan" id="fb-id">ST-01</span>
+                  <span class="muted">|</span>
+                  <span class="muted" id="fb-category">Data &amp; Backend</span>
+                  <span id="fb-status" class="status-pill is-shipped">Shipped</span>
+                </div>
+                <h3 class="cmd-bar-title" id="fb-title">Polars Streaming Refactor</h3>
+                <p class="cmd-bar-summary" id="fb-summary"></p>
+              </div>
+
+              <div class="cmd-bar-right">
+                <div class="cmd-bar-kpi">
+                  <span class="cmd-bar-metric mono" id="fb-metric">12.4 s -&gt; 0.08 s</span>
+                  <span class="cmd-bar-metric-lbl mono" id="fb-metric-lbl">3 GB file runtime</span>
+                </div>
+                <button type="button" class="btn btn-cyan-soft" id="fb-open-btn">
+                  Open Case Study →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. FUTURISTIC PROJECT SHOWCASE (ALL 9 PROJECTS) -->
+      <section class="section" id="projects" aria-labelledby="projects-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="kicker amber">03 // Verified Project Showcase</p>
+              <h2 id="projects-heading" class="section-title">Receipts, Including the Negative Ones.</h2>
+            </div>
+
+            <div class="filter-bar" role="group" aria-label="Filter projects by category">
+              <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All (9)</button>
+              <button type="button" class="filter-btn" data-filter="industrial" aria-pressed="false">Industrial × ML</button>
+              <button type="button" class="filter-btn" data-filter="systems" aria-pressed="false">Data &amp; Backend</button>
+              <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">Applied AI &amp; RAG</button>
+            </div>
+          </div>
+
+          <div class="projects-grid" id="projects-grid"></div>
+        </div>
+      </section>
+
+      <!-- 5. EXPERIENCE TIMELINE (GLOWING DUAL-DOMAIN) -->
+      <section class="section" id="experience" aria-labelledby="experience-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="kicker cyan">04 // Track Record</p>
+              <h2 id="experience-heading" class="section-title">From Production Floors to AI Pipelines.</h2>
+            </div>
+            <p class="section-desc">
+              Early-career experience spanning physical production systems, Statistical Quality Control, predictive maintenance, and backend AI engineering.
+            </p>
+          </div>
+
+          <div class="timeline" id="experience-timeline"></div>
+        </div>
+      </section>
+
+      <!-- 6. TECHNICAL STACK, EDUCATION & CREDENTIALS -->
+      <section class="section" id="tooling" aria-labelledby="tooling-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="kicker violet">05 // Tooling &amp; Credentials</p>
+              <h2 id="tooling-heading" class="section-title">Engineering Stack &amp; Academic Foundation.</h2>
+            </div>
+            <p class="section-desc">
+              Categorized by operational discipline. No arbitrary skill percentage bars.
+            </p>
+          </div>
+
+          <div class="tooling-grid">
+            <div class="glass-panel">
+              <h3 class="panel-title amber">Industrial &amp; Production Engineering</h3>
+              <div class="pill-cloud">
+                <span class="tech-pill">Operations Research</span>
+                <span class="tech-pill">Discrete-Event Simulation</span>
+                <span class="tech-pill">Statistical Quality Control (SQC)</span>
+                <span class="tech-pill">Design of Experiments (DOE)</span>
+                <span class="tech-pill">FFT Signal Analysis</span>
+                <span class="tech-pill">SolidWorks</span>
+                <span class="tech-pill">AutoCAD</span>
+                <span class="tech-pill">MATLAB</span>
+              </div>
+            </div>
+
+            <div class="glass-panel">
+              <h3 class="panel-title cyan">ML &amp; Predictive Systems</h3>
+              <div class="pill-cloud">
+                <span class="tech-pill">Python</span>
+                <span class="tech-pill">PyTorch</span>
+                <span class="tech-pill">LightGBM</span>
+                <span class="tech-pill">XGBoost</span>
+                <span class="tech-pill">Scikit-learn</span>
+                <span class="tech-pill">SHAP</span>
+                <span class="tech-pill">Conformal Prediction</span>
+                <span class="tech-pill">Time-Series / RUL</span>
+                <span class="tech-pill">PPO / RL</span>
+              </div>
+            </div>
+
+            <div class="glass-panel">
+              <h3 class="panel-title violet">Data, Concurrency &amp; MLOps</h3>
+              <div class="pill-cloud">
+                <span class="tech-pill">Polars</span>
+                <span class="tech-pill">Pandas</span>
+                <span class="tech-pill">DVC</span>
+                <span class="tech-pill">MLflow</span>
+                <span class="tech-pill">Weights &amp; Biases</span>
+                <span class="tech-pill">Docker</span>
+                <span class="tech-pill">uv</span>
+                <span class="tech-pill">pytest</span>
+              </div>
+            </div>
+
+            <div class="glass-panel">
+              <h3 class="panel-title cyan">Retrieval, Speech &amp; Backend</h3>
+              <div class="pill-cloud">
+                <span class="tech-pill">FastAPI</span>
+                <span class="tech-pill">Flask</span>
+                <span class="tech-pill">MySQL (InnoDB)</span>
+                <span class="tech-pill">PostgreSQL</span>
+                <span class="tech-pill">BM25</span>
+                <span class="tech-pill">BGE-large</span>
+                <span class="tech-pill">Cross-Encoder Rerankers</span>
+                <span class="tech-pill">QLoRA / LLaMA-3</span>
+                <span class="tech-pill">ESP32 Telemetry</span>
+                <span class="tech-pill">Streamlit</span>
+                <span class="tech-pill">Gradio</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="credentials-grid">
+            <div class="glass-panel">
+              <h3 class="panel-title amber">Education</h3>
+              <ul class="cred-list">
+                <li>
+                  <strong>B.Eng. Industrial &amp; Production Engineering</strong><br>
+                  Federal University of Technology, Akure (FUTA), 2024<br>
+                  Second Class Upper (4.33/5.00), GMNSE
+                </li>
+              </ul>
+            </div>
+
+            <div class="glass-panel">
+              <h3 class="panel-title cyan">Scholarships &amp; Fellowships</h3>
+              <ul class="cred-list">
+                <li><strong>Google DeepMind</strong> AI Research Foundations Scholar (2026)</li>
+                <li><strong>AWS AI &amp; ML Scholar</strong> (2026)</li>
+                <li><strong>Tri AI Research Program</strong></li>
+                <li><strong>DearMen Fellowship</strong></li>
+                <li><strong>Udacity</strong> Future AWS AI Programmer / AI Practitioner Challenge</li>
+              </ul>
+            </div>
+
+            <div class="glass-panel">
+              <h3 class="panel-title violet">Certifications</h3>
+              <ul class="cred-list">
+                <li><strong>TechCrush AI Engineering</strong> (Dec 2025 to Mar 2026)</li>
+                <li><strong>ALX Africa Software Engineering</strong> (2023 to 2024)</li>
+                <li><strong>CS50's Introduction to AI with Python</strong> (HarvardX, 2025)</li>
+                <li><strong>Cisco IoT &amp; Digital Transformation</strong> (2025)</li>
+                <li><strong>AWS Skill Builder</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. CONTACT SECTION -->
+      <section class="section" id="contact" style="border-bottom: none;" aria-labelledby="contact-heading">
+        <div class="container">
+          <div class="contact-panel">
+            <p class="kicker amber">06 // Direct Contact</p>
+            <h2 id="contact-heading" class="section-title">Give me 20 minutes with your slowest job.</h2>
+            <p class="hero-subline" style="margin-top: 1rem;">
+              Based in Ogun State / Lagos, Nigeria (WAT, UTC+1). Open to junior and intern Applied AI/ML and Industrial AI roles with teams that care about measured performance.
+            </p>
+
+            <div class="contact-actions">
+              <a class="btn btn-amber magnetic" href="mailto:awoteduibrahim@gmail.com?subject=20%20minutes%20with%20our%20slowest%20job">
+                awoteduibrahim@gmail.com
+              </a>
+              <button type="button" class="btn btn-cyan-soft" id="copy-email-btn" data-email="awoteduibrahim@gmail.com">
+                Copy Email
+              </button>
+              <a class="btn btn-glass" href="https://github.com/BruceIsBat" target="_blank" rel="noopener noreferrer">
+                github.com/BruceIsBat
+              </a>
+              <a class="btn btn-glass" href="https://linkedin.com/in/ibrahim-awotedu" target="_blank" rel="noopener noreferrer">
+                linkedin.com/in/ibrahim-awotedu
+              </a>
+            </div>
+            <p class="copy-status mono" id="copy-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ====================================================================
+         VIEW 2: DEDICATED CASE STUDY VIEW
+         ==================================================================== -->
+    <article id="view-case-study" class="container case-view hidden" aria-live="polite">
+      <nav class="breadcrumb mono" aria-label="Breadcrumb">
+        <button type="button" id="cs-back-btn">← Back to Factory Line</button>
+        <span>/</span>
+        <span id="cs-crumb-id">ST-01</span>
+      </nav>
+
+      <header>
+        <div class="cmd-bar-meta mono" style="margin-bottom: 0.75rem;">
+          <span class="cyan" id="cs-id">ST-01</span>
+          <span class="muted">|</span>
+          <span class="muted" id="cs-category">Data &amp; Backend</span>
+          <span id="cs-status" class="status-pill is-shipped">Shipped</span>
+        </div>
+
+        <h1 id="cs-title" class="section-title" style="font-size: clamp(2.1rem, 4.8vw, 3.5rem);"></h1>
+        <p id="cs-summary" class="hero-subline" style="margin-top: 1rem;"></p>
+
+        <div class="case-kpi-strip">
+          <div>
+            <span class="mono muted" style="font-size: 0.74rem; text-transform: uppercase;">Measured Outcome</span>
+            <strong id="cs-metric" class="mono amber" style="display: block; font-size: 1.4rem; margin: 0.2rem 0;"></strong>
+            <span id="cs-metric-lbl" class="mono muted" style="font-size: 0.8rem;"></span>
+          </div>
+          <div id="cs-repo-wrap"></div>
+        </div>
+      </header>
+
+      <div class="case-grid">
+        <section class="glass-panel">
+          <h2 class="panel-title amber">01 / Problem</h2>
+          <p id="cs-problem" class="muted" style="margin: 0;"></p>
+        </section>
+
+        <section class="glass-panel">
+          <h2 class="panel-title cyan">02 / Constraints</h2>
+          <ul id="cs-constraints" class="bullet-list"></ul>
+        </section>
+
+        <section class="glass-panel case-block-wide">
+          <h2 class="panel-title violet">03 / Architecture Flow</h2>
+          <div class="arch-svg-wrap" id="cs-arch-wrap"></div>
+          <p id="cs-arch-caption" class="muted" style="margin: 0.85rem 0 0; font-size: 0.88rem;"></p>
+        </section>
+
+        <section class="glass-panel">
+          <h2 class="panel-title cyan">04 / Engineering Decisions</h2>
+          <ul id="cs-decisions" class="bullet-list"></ul>
+        </section>
+
+        <section class="glass-panel">
+          <h2 class="panel-title amber">05 / Measured Result</h2>
+          <p id="cs-result" style="margin: 0; color: var(--text-primary);"></p>
+        </section>
+
+        <section class="glass-panel case-block-wide">
+          <h2 class="panel-title violet">06 / Limitations &amp; Boundaries</h2>
+          <ul id="cs-limitations" class="bullet-list"></ul>
+        </section>
+      </div>
+
+      <nav class="case-pager" aria-label="Adjacent case studies">
+        <div id="cs-prev-wrap"></div>
+        <div id="cs-next-wrap"></div>
+      </nav>
+    </article>
+
+    <!-- ====================================================================
+         VIEW 3: PRINTABLE RESUME VIEW
+         ==================================================================== -->
+    <section id="view-resume" class="container resume-view hidden" aria-label="Resume">
+      <div class="resume-toolbar mono">
+        <button type="button" class="btn btn-glass" id="resume-back-btn" style="padding: 0.5rem 0.9rem; font-size: 0.8rem;">
+          ← Back to Overview
+        </button>
+        <button type="button" class="btn btn-amber" id="resume-print-btn" style="padding: 0.5rem 1rem; font-size: 0.8rem;">
+          Print / Save PDF
+        </button>
+      </div>
+
+      <header class="resume-header">
+        <div>
+          <p class="kicker amber">Resume // Industrial &amp; Production Engineering × Applied AI/ML</p>
+          <h1 class="section-title">Ibrahim Keji Awotedu</h1>
+          <p class="muted" style="margin: 0.4rem 0 0;">
+            Early-Career Applied AI/ML Engineer | B.Eng. Industrial &amp; Production Engineering (FUTA, 2024) | Ogun State / Lagos, Nigeria
+          </p>
+        </div>
+        <div class="resume-contact-col mono">
+          <a href="mailto:awoteduibrahim@gmail.com">awoteduibrahim@gmail.com</a>
+          <a href="https://github.com/BruceIsBat" target="_blank" rel="noopener noreferrer">github.com/BruceIsBat</a>
+          <a href="https://linkedin.com/in/ibrahim-awotedu" target="_blank" rel="noopener noreferrer">linkedin.com/in/ibrahim-awotedu</a>
+        </div>
+      </header>
+
+      <section class="resume-block">
+        <h2 class="panel-title cyan">Experience</h2>
+        <div class="resume-items" id="resume-exp-list"></div>
+      </section>
+
+      <section class="resume-block">
+        <h2 class="panel-title amber">Verified Projects (09 Stations)</h2>
+        <div class="resume-items" id="resume-proj-list"></div>
+      </section>
+
+      <div class="tooling-grid" style="margin-top: 2.25rem;">
+        <section class="glass-panel">
+          <h2 class="panel-title amber">Education</h2>
+          <p style="margin: 0;"><strong>B.Eng. Industrial &amp; Production Engineering</strong></p>
+          <p class="muted" style="margin: 0.25rem 0 0; font-size: 0.92rem;">
+            Federal University of Technology, Akure (FUTA), 2024. Second Class Upper (4.33/5.00), GMNSE.
+          </p>
+        </section>
+
+        <section class="glass-panel">
+          <h2 class="panel-title violet">Scholarships &amp; Certifications</h2>
+          <ul class="bullet-list">
+            <li>Google DeepMind AI Research Foundations Scholar (2026)</li>
+            <li>AWS AI &amp; ML Scholar (2026) | Tri AI Research Program | DearMen Fellowship</li>
+            <li>TechCrush AI Engineering | ALX Africa Software Engineering | CS50 AI (HarvardX) | Cisco IoT</li>
+          </ul>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner mono">
+      <span>Ibrahim Keji Awotedu · Industrial &amp; Production Engineering × Applied AI/ML</span>
+      <div class="footer-links">
+        <a href="mailto:awoteduibrahim@gmail.com">Email</a>
+        <a href="https://github.com/BruceIsBat" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/ibrahim-awotedu" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Command Palette Modal (⌘K) -->
+  <div id="cmd-overlay" class="cmd-overlay hidden" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="cmd-modal">
+      <div class="cmd-input-row">
+        <span class="mono cyan">&gt;_</span>
+        <input type="text" id="cmd-input" class="cmd-input" placeholder="Jump to section, case study (ST-01..ST-09), resume, or copy email..." autocomplete="off">
+        <span class="cmd-kbd mono">ESC</span>
+      </div>
+      <ul class="cmd-list" id="cmd-list" role="listbox"></ul>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const isTouch = () => window.matchMedia("(hover: none)").matches;
+
+      // ======================================================================
+      // 1. VERIFIED DATA (9 PROJECTS, 6 ROLES, 4 INTERSECTION PAIRS)
+      // ======================================================================
+      const PROJECTS = [
+        {
+          id: "ST-01",
+          slug: "polars-refactor",
+          title: "Polars Streaming Refactor",
+          short_title: "Polars Refactor",
+          category: "Data & Backend",
+          filter: "systems",
+          nodeType: "cyan",
+          status: "Shipped",
+          statusType: "shipped",
+          metric: "12.4 s -> 0.08 s",
+          metricLabel: "3 GB file runtime",
+          summary: "Rewrote a 3 GB data-prep step from eager pandas to Polars lazy streaming, cutting execution time from 12.4 s to 0.08 s.",
+          tags: ["Python", "Polars", "Lazy Streaming"],
+          repo: null,
+          caseStudy: {
+            problem: "A 3 GB data-prep step built in eager pandas took 12.4 seconds per run, creating a throughput bottleneck for downstream processing.",
+            constraints: [
+              "3 GB input file processed locally without distributed cluster infrastructure.",
+              "Output schema and transformations had to match the existing pandas pipeline."
+            ],
+            archCaption: "Eager in-memory pandas execution replaced by Polars lazy scan and streaming engine.",
+            archNodes: ["3 GB Input File", "Polars LazyFrame (scan)", "Streaming Engine", "Output"],
+            decisions: [
+              "Replaced eager full-file pandas loading with Polars lazy evaluation so predicate and projection pushdowns execute before materialization.",
+              "Enabled the streaming engine to keep memory footprint bounded while processing the 3 GB workload."
+            ],
+            result: "Execution time dropped from 12.4 seconds to 0.08 seconds on the same 3 GB file.",
+            limitations: [
+              "Benchmark reflects a single-file local refactor; multi-node distributed workloads were outside scope."
+            ]
+          }
+        },
+        {
+          id: "ST-02",
+          slug: "90-days-of-ai",
+          title: "#90DaysOfAI Industrial Benchmark",
+          short_title: "#90DaysOfAI",
+          category: "Industrial × ML",
+          filter: "industrial",
+          nodeType: "dual",
+          status: "Ongoing",
+          statusType: "ongoing",
+          metric: "Ongoing · C-MAPSS FD001",
+          metricLabel: "Deep models vs tuned LightGBM",
+          summary: "Public preregistered study (Oct to Dec 2026) comparing LSTM, 1D-CNN, and Transformer models against tuned LightGBM on NASA C-MAPSS FD001 with engine-grouped CV, paired bootstrap CIs, and conformal prediction intervals.",
+          tags: ["PyTorch", "LightGBM", "C-MAPSS", "Conformal Prediction", "DVC"],
+          repo: "https://github.com/BruceIsBat/90-days-ai-industrial-engineering",
+          caseStudy: {
+            problem: "Deep sequence models frequently claim gains on industrial Remaining Useful Life (RUL) prediction without fair comparison against tuned tabular baselines, leakage audits, or calibrated uncertainty.",
+            constraints: [
+              "Publicly preregistered evaluation protocol (Oct to Dec 2026) separating confirmatory from exploratory runs.",
+              "Strict engine-grouped cross-validation and paired bootstrap confidence intervals."
+            ],
+            archCaption: "Leakage-audited benchmark comparing tuned LightGBM against LSTM, 1D-CNN, and Transformer architectures with conformal intervals.",
+            archNodes: ["NASA C-MAPSS FD001", "Engine-Grouped CV", "LightGBM vs Deep Models", "Conformal RUL + Preprint"],
+            decisions: [
+              "Enforced engine-grouped splits so no engine trajectory leaks across train and validation folds.",
+              "Added conformal prediction intervals to quantify RUL uncertainty rather than reporting point estimates alone."
+            ],
+            result: "Ongoing study: confirmatory results, deviations from the preregistered plan, and tagged final runs are being published directly in the repository.",
+            limitations: [
+              "Confirmatory phase is scoped to C-MAPSS FD001 before extending to multi-regime subsets."
+            ]
+          }
+        },
+        {
+          id: "ST-03",
+          slug: "xrl-ops",
+          title: "XRL-Ops",
+          short_title: "XRL-Ops",
+          category: "Industrial × ML",
+          filter: "industrial",
+          nodeType: "amber",
+          status: "Negative Result",
+          statusType: "negative",
+          metric: "Worst of five",
+          metricLabel: "PPO < PID, thermostat & random",
+          summary: "Explainable RL control benchmark on a simulated industrial plant (100 episodes of 500 steps) with hard temperature/pressure safety gates, FastAPI, PostgreSQL, and MLflow. Honest negative result: trained PPO scored worst of five controllers and every controller failed the safety gate.",
+          tags: ["PyTorch", "PPO", "Safety Gate", "FastAPI", "PostgreSQL", "MLflow"],
+          repo: "https://github.com/BruceIsBat/XRL-Ops",
+          caseStudy: {
+            problem: "Testing whether a learned PPO reinforcement learning controller can be trusted next to classical PID loops and thermostats in industrial process control.",
+            constraints: [
+              "Seeded simulated industrial plant evaluated across 100 episodes of 500 steps.",
+              "Hard temperature and pressure safety gates enforced at inference time."
+            ],
+            archCaption: "Seeded industrial plant simulator comparing PPO against PID, thermostat, and random baselines behind a hard safety gate.",
+            archNodes: ["Simulated Plant (100x500)", "PPO vs PID / Thermostat", "Temp & Pressure Safety Gate", "FastAPI + PG + MLflow"],
+            decisions: [
+              "Replaced an earlier 5-episode run that made PPO look best with a 100-episode seeded benchmark and kept the correction visible.",
+              "Logged every episode and safety violation to PostgreSQL and MLflow for full auditability."
+            ],
+            result: "Honest negative result: trained PPO scored worst of five controllers (behind PID, thermostat, and random baselines) on reward, setpoint error, and violations, and every controller failed the safety gate.",
+            limitations: [
+              "Evaluated on a synthetic plant simulator; negative result surfaces reward-shaping and safety-constraint gaps before any physical transfer."
+            ]
+          }
+        },
+        {
+          id: "ST-04",
+          slug: "freezer-diag",
+          title: "Freezer-Diag",
+          short_title: "Freezer-Diag",
+          category: "Industrial × ML",
+          filter: "industrial",
+          nodeType: "dual",
+          status: "Prototype",
+          statusType: "ongoing",
+          metric: "3-Layer Pipeline",
+          metricLabel: "Anomaly -> Diagnose -> Repair",
+          summary: "Anomaly detection, fault diagnosis, and prescriptive repair pipeline using ESP32 temperature telemetry, Isolation Forest, Polars, and FastAPI, validated on virtual/Kaggle telemetry prior to hardware deployment for intermittent-power retail freezers.",
+          tags: ["ESP32", "Isolation Forest", "Polars", "FastAPI", "Scikit-learn"],
+          repo: "https://github.com/BruceIsBat/freezer-diag",
+          caseStudy: {
+            problem: "Unnoticed compressor degradation and unstable grid power cause stock spoilage in commercial cold-drink freezers.",
+            constraints: [
+              "Designed for intermittent-power retail environments.",
+              "Validated on virtual/Kaggle telemetry prior to physical ESP32 hardware deployment."
+            ],
+            archCaption: "Three-stage diagnostic pipeline moving from ESP32 telemetry through anomaly detection and fault diagnosis to prescriptive repair.",
+            archNodes: ["ESP32 Telemetry", "Layer 1: Isolation Forest", "Layer 2: Fault Diagnosis", "Layer 3: Prescriptive Repair (FastAPI)"],
+            decisions: [
+              "Separated anomaly detection from fault diagnosis and prescriptive repair so operators receive actionable maintenance steps instead of raw alerts.",
+              "Used Polars for telemetry preprocessing and FastAPI for lightweight diagnostic serving."
+            ],
+            result: "Completed and validated the end-to-end 3-layer diagnostic architecture on virtual/Kaggle telemetry ahead of field hardware deployment.",
+            limitations: [
+              "Field validation on live retail ESP32 units is the next milestone after virtual telemetry verification."
+            ]
+          }
+        },
+        {
+          id: "ST-05",
+          slug: "cassava-sieving-fft",
+          title: "Cassava Mesh-Sieving Machine & FFT Analysis",
+          short_title: "Cassava FFT",
+          category: "Industrial × ML",
+          filter: "industrial",
+          nodeType: "amber",
+          status: "B.Eng. Capstone",
+          statusType: "shipped",
+          metric: "+35% Throughput",
+          metricLabel: "DOE & Python FFT field validated",
+          summary: "Designed, fabricated, and field-tested a low-cost mechanical cassava mesh-sieving machine alongside local processors, applying Design of Experiments (DOE) and Python FFT vibration signal analysis to increase throughput by 35%.",
+          tags: ["SolidWorks", "DOE", "Python FFT", "Mechanical Fabrication"],
+          repo: null,
+          caseStudy: {
+            problem: "Manual cassava mesh sieving creates severe throughput bottlenecks and ergonomic strain for local processors.",
+            constraints: [
+              "Low-cost local fabrication budget using accessible workshop materials.",
+              "Field-tested directly with local cassava processors."
+            ],
+            archCaption: "Mechanical CAD and fabrication paired with Design of Experiments and Python FFT vibration analysis.",
+            archNodes: ["SolidWorks CAD & Fabrication", "DOE Trial Matrix", "Python FFT Vibration Analysis", "+35% Field Throughput"],
+            decisions: [
+              "Applied Design of Experiments (DOE) to isolate operating parameters that maximized sieving rate without excessive mechanical wear.",
+              "Used Python Fast Fourier Transform (FFT) vibration signal analysis to inspect machine dynamics during operation."
+            ],
+            result: "Increased cassava sieving throughput by 35% in field validation alongside local processors.",
+            limitations: [
+              "Mechanical capstone prototype; capstone brief is available on direct request."
+            ]
+          }
+        },
+        {
+          id: "ST-06",
+          slug: "sentinel-ledger",
+          title: "Sentinel-Ledger",
+          short_title: "Sentinel-Ledger",
+          category: "Data & Backend",
+          filter: "systems",
+          nodeType: "cyan",
+          status: "Shipped",
+          statusType: "shipped",
+          metric: "0 lost updates",
+          metricLabel: "50 workers · ~80% excess shed as 429",
+          summary: "ACID transfer service in Flask and MySQL InnoDB (SELECT ... FOR UPDATE) with token-bucket rate limiter. Under 50 concurrent workers on one hot account pair (stress-tested up to 150+ requests), shed ~80% of excess traffic as HTTP 429 with zero lost updates, negative balances, or deadlocks.",
+          tags: ["Flask", "MySQL InnoDB", "SELECT FOR UPDATE", "Token Bucket"],
+          repo: "https://github.com/BruceIsBat/Sentinel-Ledger",
+          caseStudy: {
+            problem: "High concurrency on a single hot account pair causes race conditions, deadlocks, and corrupted balances in naive transfer services.",
+            constraints: [
+              "50 concurrent workers hitting one hot account pair simultaneously (stress-tested up to 150+ concurrent requests)."
+            ],
+            archCaption: "Token-bucket admission control protecting InnoDB row-locked ACID ledger transactions.",
+            archNodes: ["50 Concurrent Workers", "Token-Bucket Limiter (~80% 429)", "Flask Service", "MySQL InnoDB (SELECT ... FOR UPDATE)"],
+            decisions: [
+              "Used MySQL InnoDB row-level locking via SELECT ... FOR UPDATE to guarantee strict ACID ledger invariants.",
+              "Added a token-bucket rate limiter to shed excess load early as HTTP 429 before database contention cascaded."
+            ],
+            result: "Shed ~80% of excess traffic as HTTP 429 under 50 concurrent workers on one hot account pair with zero lost updates, zero negative balances, and zero deadlocks.",
+            limitations: [
+              "Documented v1 limits: rate-limiter state is process-local (not shared across multiple workers or instances).",
+              "No idempotency keys implemented in v1."
+            ]
+          }
+        },
+        {
+          id: "ST-07",
+          slug: "agricultural-extension-rag",
+          title: "Agricultural Extension RAG",
+          short_title: "Agri RAG",
+          category: "Applied AI & RAG",
+          filter: "ai",
+          nodeType: "cyan",
+          status: "Shipped · Team of 3",
+          statusType: "shipped",
+          metric: "0.852 nDCG@5",
+          metricLabel: "Rank 14 / 25 · +0.30 lift over BM25",
+          summary: "Hybrid retrieval (BM25 + BGE-large + reciprocal rank fusion + bge-reranker-large) across 695 extension documents in the Tri AI Research Program. Private nDCG@5 of 0.852, rank 14 of 25 teams, +0.30 lift over 0.48 BM25 baseline.",
+          tags: ["BM25", "BGE-large", "RRF", "bge-reranker-large", "RAG"],
+          repo: "https://github.com/BruceIsBat/agri-extension-rag",
+          caseStudy: {
+            problem: "Practical agronomic questions from farmers sit inside 695 dense extension documents where keyword search alone misses relevant passages.",
+            constraints: [
+              "Built in a team of 3 during the Tri AI Research Program.",
+              "Scored on a held-out private competition leaderboard."
+            ],
+            archCaption: "Hybrid lexical and dense retrieval fused with Reciprocal Rank Fusion and reranked via bge-reranker-large.",
+            archNodes: ["Farmer Query", "BM25 + BGE-large", "Reciprocal Rank Fusion", "bge-reranker-large", "Top-5 Passages"],
+            decisions: [
+              "Fused BM25 lexical scores with BGE-large dense embeddings via Reciprocal Rank Fusion to preserve domain terminology alongside semantic matching.",
+              "Applied a bge-reranker-large cross-encoder to re-score top candidates."
+            ],
+            result: "Private nDCG@5 of 0.852, placing rank 14 of 25 teams, with a +0.30 retrieval lift over the 0.48 BM25 baseline.",
+            limitations: [
+              "Cross-encoder reranking introduces higher per-query latency than pure bi-encoder retrieval."
+            ]
+          }
+        },
+        {
+          id: "ST-08",
+          slug: "loan-approval-fairness",
+          title: "Loan Approval Fairness Study",
+          short_title: "Loan Fairness",
+          category: "Applied AI & RAG",
+          filter: "ai",
+          nodeType: "cyan",
+          status: "Shipped · Team of 6",
+          statusType: "shipped",
+          metric: "5 models · SHAP",
+          metricLabel: "Role: schemas, SMOTE & repo structure",
+          summary: "6-person TechCrush capstone comparing 5 classifiers with SMOTE and SHAP, served via FastAPI and Gradio. Owned data validation schemas, SMOTE imbalance pipeline, and repository structure.",
+          tags: ["Scikit-learn", "SMOTE", "SHAP", "FastAPI", "Gradio"],
+          repo: "https://github.com/BruceIsBat/Loan_Approval_-Status",
+          caseStudy: {
+            problem: "Internal employee credit screening models face severe class imbalance and opaque decision boundaries.",
+            constraints: [
+              "6-person TechCrush capstone team requiring a clean, reproducible shared repository.",
+              "Owned data validation schemas, SMOTE imbalance pipeline, and project structure."
+            ],
+            archCaption: "Schema-validated SMOTE pipeline feeding 5 classifiers, SHAP fairness auditing, and FastAPI + Gradio serving.",
+            archNodes: ["Validation Schemas", "SMOTE Pipeline", "5 Classifiers + SHAP", "FastAPI + Gradio"],
+            decisions: [
+              "Standardized data validation schemas and repository layout so 6 contributors could evaluate 5 models consistently.",
+              "Exposed per-prediction SHAP explanations directly through the FastAPI and Gradio interface."
+            ],
+            result: "Delivered a unified, auditable binary classification service across 5 models with per-prediction SHAP explanations.",
+            limitations: [
+              "Evaluated on a static capstone dataset; requires live drift and fairness monitoring before production lending use."
+            ]
+          }
+        },
+        {
+          id: "ST-09",
+          slug: "yoruba-ubuntu-storyteller",
+          title: "Yoruba-Ubuntu Storyteller",
+          short_title: "Yoruba Storyteller",
+          category: "Applied AI & RAG",
+          filter: "ai",
+          nodeType: "cyan",
+          status: "In progress",
+          statusType: "ongoing",
+          metric: "In progress",
+          metricLabel: "ASR + QLoRA LLaMA-3 RAG + TTS",
+          summary: "End-to-end spoken Yoruba storytelling pipeline combining ASR, QLoRA fine-tuned LLaMA-3 RAG, and TTS.",
+          tags: ["ASR", "QLoRA", "LLaMA-3", "RAG", "TTS"],
+          repo: null,
+          caseStudy: {
+            problem: "Building a spoken Yoruba storytelling assistant grounded in curated cultural sources rather than ungrounded generation.",
+            constraints: [
+              "Low-resource multilingual speech recognition, grounded generation, and synthesis."
+            ],
+            archCaption: "End-to-end voice pipeline from Yoruba ASR through QLoRA LLaMA-3 RAG to Yoruba TTS.",
+            archNodes: ["Yoruba ASR", "QLoRA LLaMA-3 + RAG", "Yoruba TTS"],
+            decisions: [
+              "Paired QLoRA parameter-efficient fine-tuning with retrieval grounding to preserve cultural fidelity under practical compute limits."
+            ],
+            result: "In progress: end-to-end evaluation metrics will be published once benchmarking is complete.",
+            limitations: [
+              "Active development: dialect coverage and end-to-end voice latency remain under evaluation."
+            ]
+          }
+        }
+      ];
+
+      const INTERSECTION_PAIRS = [
+        {
+          id: "PAIR 01",
+          leftTitle: "Bottleneck & Queuing Theory",
+          leftMeta: "Throughput, contention & admission control",
+          rightTitle: "Polars Streaming & Token-Bucket Concurrency",
+          rightMeta: "Lazy execution & HTTP 429 load shedding",
+          note: "Industrial queuing theory treats slow stages and uncontrolled arrival rates as system-level failures. I applied the same lens to cut a 3 GB pandas job from 12.4 s to 0.08 s in Polars and to protect MySQL InnoDB under 50 concurrent workers with a token-bucket limiter.",
+          stations: ["ST-01", "ST-06"]
+        },
+        {
+          id: "PAIR 02",
+          leftTitle: "Reliability & Preventive Maintenance",
+          leftMeta: "Degradation curves & early failure warning",
+          rightTitle: "C-MAPSS RUL & Freezer-Diag Diagnostics",
+          rightMeta: "Conformal intervals & 3-layer fault pipelines",
+          note: "Equipment rarely fails without a preceding degradation signature. In #90DaysOfAI and Freezer-Diag, I pair industrial reliability thinking with engine-grouped RUL benchmarks, conformal prediction intervals, and Isolation Forest telemetry diagnostics.",
+          stations: ["ST-02", "ST-04"]
+        },
+        {
+          id: "PAIR 03",
+          leftTitle: "Process Control & Safety Envelopes",
+          leftMeta: "PID loops, setpoints & hard physical limits",
+          rightTitle: "XRL-Ops PPO vs PID Safety-Gate Benchmark",
+          rightMeta: "100-episode seeded audit & honest negative result",
+          note: "On a plant floor, an unconstrained policy is unusable regardless of reward score. XRL-Ops benchmarks PPO directly against PID and thermostat baselines behind hard temperature and pressure safety gates, publishing the negative result when PPO finished worst of five.",
+          stations: ["ST-03"]
+        },
+        {
+          id: "PAIR 04",
+          leftTitle: "Design of Experiments (DOE) & SQC",
+          leftMeta: "Controlled trials, signal analysis & variance",
+          rightTitle: "Preregistered Leakage-Free Validation & FFT",
+          rightMeta: "Paired bootstrap CIs & vibration spectrum analysis",
+          note: "DOE and Statistical Quality Control demand pre-specified protocols and measurable baselines before claiming improvement. That discipline drove both my +35% cassava sieving FFT capstone and my preregistered #90DaysOfAI C-MAPSS benchmark.",
+          stations: ["ST-02", "ST-05"]
+        }
+      ];
+
+      const EXPERIENCE = [
+        {
+          role: "Back-End AI Engineering Intern",
+          org: "FlyRank",
+          period: "Sept 2026 to Present · Remote",
+          domain: "ai",
+          desc: "Building asynchronous task queues, data persistence layers, and backend services supporting AI products."
+        },
+        {
+          role: "Machine Learning Intern",
+          org: "Auspify",
+          period: "Nov 2026 · Remote",
+          domain: "ai",
+          desc: "Built and evaluated a hybrid TF-IDF, clustering, and recency recommender achieving 0.998 Genre Precision@5 across 200 seed titles, deployed in Streamlit."
+        },
+        {
+          role: "AI Intern (Predictive Maintenance)",
+          org: "SkillBoost Africa",
+          period: "Oct 2024 to Jul 2025",
+          domain: "ai",
+          desc: "Built Python automation scripts and anomaly-detection pipelines flagging equipment failure risks 48 hours ahead, reducing unplanned downtime by ~12%."
+        },
+        {
+          role: "Assistant Quality Operator",
+          org: "ICM Waters",
+          period: "Jan 2022 to Dec 2023",
+          domain: "industrial",
+          desc: "Executed Statistical Quality Control (SQC) and preventive maintenance routines, cutting equipment breakdowns by 15% and improving output quality by 10%."
+        },
+        {
+          role: "Production Systems Manager",
+          org: "Razlab Sand & Blocks",
+          period: "Dec 2020 to Jan 2022",
+          domain: "industrial",
+          desc: "Applied discrete-event simulation to redesign workflow sequencing and operator allocation, raising daily output by 20% and reducing operational waste by 15%."
+        },
+        {
+          role: "STEM Tutor & Volunteer Mentor",
+          org: "FUTA / HOG STEM / Iperu IT Empowerment",
+          period: "2019 to Present",
+          domain: "mentor",
+          desc: "Peer-tutored FUTA undergraduates in Operations Research (2019 to 2023) and trained over 200 JAMB candidates cumulatively across cohorts in Physics, Mathematics, Chemistry, and Computer Science."
+        }
+      ];
+
+      // ======================================================================
+      // 2. MULTI-VIEW SPA ROUTER
+      // ======================================================================
+      const viewOverview = document.getElementById("view-overview");
+      const viewCase = document.getElementById("view-case-study");
+      const viewResume = document.getElementById("view-resume");
+      const navItems = document.querySelectorAll(".nav-link");
+
+      function setActiveNav(key) {
+        navItems.forEach((item) => {
+          if (item.dataset.nav === key) {
+            item.setAttribute("aria-current", "page");
+          } else {
+            item.removeAttribute("aria-current");
+          }
+        });
+      }
+
+      function showOverview(scrollId = null) {
+        viewCase.classList.add("hidden");
+        viewResume.classList.add("hidden");
+        viewOverview.classList.remove("hidden");
+        setActiveNav(scrollId || "intersection");
+        if (scrollId) {
+          const target = document.getElementById(scrollId);
+          if (target) target.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth" });
+        } else {
+          window.scrollTo({ top: 0, behavior: "auto" });
+        }
+      }
+
+      function showResume() {
+        viewOverview.classList.add("hidden");
+        viewCase.classList.add("hidden");
+        viewResume.classList.remove("hidden");
+        setActiveNav("resume");
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
+
+      function statusPillClass(type) {
+        if (type === "negative") return "status-pill is-negative";
+        if (type === "ongoing") return "status-pill is-ongoing";
+        return "status-pill is-shipped";
+      }
+
+      function renderArchSvg(nodes) {
+        const nodeW = 195;
+        const gap = 36;
+        const padX = 16;
+        const totalW = padX * 2 + nodes.length * nodeW + (nodes.length - 1) * gap;
+        const h = 76;
+
+        let parts = `<svg viewBox="0 0 ${totalW} ${h}" width="100%" height="${h}" style="min-width:${Math.min(totalW, 680)}px; display:block;" role="img">`;
+        nodes.forEach((label, i) => {
+          const x = padX + i * (nodeW + gap);
+          const stroke = i === 0 ? "#F59E0B" : i === nodes.length - 1 ? "#22D3EE" : "#A78BFA";
+          parts += `
+            <rect x="${x}" y="14" width="${nodeW}" height="48" rx="8" fill="#0B0F17" stroke="${stroke}" stroke-width="1.5"/>
+            <text x="${x + nodeW / 2}" y="42" text-anchor="middle" fill="#F1F5F9" font-family="JetBrains Mono, monospace" font-size="11">${label}</text>
+          `;
+          if (i < nodes.length - 1) {
+            const x1 = x + nodeW + 4;
+            const x2 = x + nodeW + gap - 6;
+            parts += `
+              <line x1="${x1}" y1="38" x2="${x2}" y2="38" stroke="#22D3EE" stroke-width="1.6" stroke-dasharray="4 3"/>
+              <polygon points="${x2},34 ${x2 + 6},38 ${x2},42" fill="#22D3EE"/>
+            `;
+          }
+        });
+        parts += `</svg>`;
+        return parts;
+      }
+
+      function showCaseStudy(index) {
+        const p = PROJECTS[index];
+        if (!p) return;
+
+        document.getElementById("cs-crumb-id").textContent = p.id;
+        document.getElementById("cs-id").textContent = p.id;
+        document.getElementById("cs-category").textContent = p.category;
+        const stEl = document.getElementById("cs-status");
+        stEl.textContent = p.status;
+        stEl.className = statusPillClass(p.statusType);
+
+        document.getElementById("cs-title").textContent = p.title;
+        document.getElementById("cs-summary").textContent = p.summary;
+        document.getElementById("cs-metric").textContent = p.metric;
+        document.getElementById("cs-metric-lbl").textContent = p.metricLabel;
+
+        const repoWrap = document.getElementById("cs-repo-wrap");
+        if (p.repo) {
+          repoWrap.innerHTML = `<a class="btn btn-cyan-soft" href="${p.repo}" target="_blank" rel="noopener noreferrer">View GitHub Repository →</a>`;
+        } else {
+          repoWrap.innerHTML = `<span class="mono muted" style="font-size: 0.82rem;">Repository link pending / available on request</span>`;
+        }
+
+        document.getElementById("cs-problem").textContent = p.caseStudy.problem;
+        document.getElementById("cs-constraints").innerHTML = p.caseStudy.constraints.map((c) => `<li>${c}</li>`).join("");
+        document.getElementById("cs-arch-wrap").innerHTML = renderArchSvg(p.caseStudy.archNodes);
+        document.getElementById("cs-arch-caption").textContent = p.caseStudy.archCaption;
+        document.getElementById("cs-decisions").innerHTML = p.caseStudy.decisions.map((d) => `<li>${d}</li>`).join("");
+        document.getElementById("cs-result").textContent = p.caseStudy.result;
+        document.getElementById("cs-limitations").innerHTML = p.caseStudy.limitations.map((l) => `<li>${l}</li>`).join("");
+
+        const prevWrap = document.getElementById("cs-prev-wrap");
+        const nextWrap = document.getElementById("cs-next-wrap");
+        prevWrap.innerHTML = "";
+        nextWrap.innerHTML = "";
+
+        if (index > 0) {
+          const prev = PROJECTS[index - 1];
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = `← ${prev.id} ${prev.short_title}`;
+          b.addEventListener("click", () => showCaseStudy(index - 1));
+          prevWrap.appendChild(b);
+        }
+        if (index < PROJECTS.length - 1) {
+          const next = PROJECTS[index + 1];
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = `${next.id} ${next.short_title} →`;
+          b.addEventListener("click", () => showCaseStudy(index + 1));
+          nextWrap.appendChild(b);
+        }
+
+        viewOverview.classList.add("hidden");
+        viewResume.classList.add("hidden");
+        viewCase.classList.remove("hidden");
+        setActiveNav("projects");
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
+
+      document.getElementById("nav-home-btn").addEventListener("click", () => showOverview());
+      document.getElementById("nav-resume-btn").addEventListener("click", showResume);
+      document.getElementById("resume-back-btn").addEventListener("click", () => showOverview());
+      document.getElementById("resume-print-btn").addEventListener("click", () => window.print());
+      document.getElementById("cs-back-btn").addEventListener("click", () => showOverview("factory-line"));
+
+      navItems.forEach((link) => {
+        if (link.tagName === "A") {
+          link.addEventListener("click", (e) => {
+            e.preventDefault();
+            showOverview(link.dataset.nav);
+          });
+        }
+      });
+
+      // ======================================================================
+      // 3. INTERSECTION BRIDGE (DUAL-COLUMN + SVG CABLES)
+      // ======================================================================
+      const leftCol = document.getElementById("bridge-left-col");
+      const rightCol = document.getElementById("bridge-right-col");
+      const bridgeSvg = document.getElementById("bridge-svg");
+      const noteKicker = document.getElementById("bridge-note-kicker");
+      const noteBody = document.getElementById("bridge-note-body");
+      const noteLinks = document.getElementById("bridge-note-links");
+      const SVG_NS = "http://www.w3.org/2000/svg";
+
+      const bridgePaths = [];
+      let activeBridge = 0;
+
+      function activateBridge(idx) {
+        activeBridge = idx;
+        const pair = INTERSECTION_PAIRS[idx];
+        leftCol.querySelectorAll(".bridge-node").forEach((n, i) => n.classList.toggle("is-active", i === idx));
+        rightCol.querySelectorAll(".bridge-node").forEach((n, i) => n.classList.toggle("is-active", i === idx));
+        bridgePaths.forEach((p, i) => p.classList.toggle("is-active", i === idx));
+
+        noteKicker.textContent = `${pair.id} // ${pair.leftTitle.toUpperCase()} × ${pair.rightTitle.toUpperCase()}`;
+        noteBody.textContent = pair.note;
+        noteLinks.innerHTML = "";
+        pair.stations.forEach((stId) => {
+          const pIdx = PROJECTS.findIndex((p) => p.id === stId);
+          if (pIdx !== -1) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "btn btn-cyan-soft";
+            btn.style.padding = "0.45rem 0.85rem";
+            btn.textContent = `Inspect ${stId} →`;
+            btn.addEventListener("click", () => showCaseStudy(pIdx));
+            noteLinks.appendChild(btn);
+          }
+        });
+      }
+
+      INTERSECTION_PAIRS.forEach((pair, i) => {
+        const lBtn = document.createElement("button");
+        lBtn.type = "button";
+        lBtn.className = "bridge-node amber-node";
+        lBtn.innerHTML = `<span class="bridge-node-title">${pair.leftTitle}</span><span class="bridge-node-meta">${pair.leftMeta}</span>`;
+        lBtn.addEventListener("mouseenter", () => activateBridge(i));
+        lBtn.addEventListener("focus", () => activateBridge(i));
+        lBtn.addEventListener("click", () => activateBridge(i));
+        leftCol.appendChild(lBtn);
+
+        const rBtn = document.createElement("button");
+        rBtn.type = "button";
+        rBtn.className = "bridge-node cyan-node";
+        rBtn.innerHTML = `<span class="bridge-node-title">${pair.rightTitle}</span><span class="bridge-node-meta">${pair.rightMeta}</span>`;
+        rBtn.addEventListener("mouseenter", () => activateBridge(i));
+        rBtn.addEventListener("focus", () => activateBridge(i));
+        rBtn.addEventListener("click", () => activateBridge(i));
+        rightCol.appendChild(rBtn);
+
+        const y = 62 + i * 76;
+        const path = document.createElementNS(SVG_NS, "path");
+        path.setAttribute("d", `M 0 ${y} C 48 ${y}, 92 ${y}, 140 ${y}`);
+        path.setAttribute("class", "bridge-path");
+        bridgeSvg.appendChild(path);
+        bridgePaths.push(path);
+      });
+      activateBridge(0);
+
+      // ======================================================================
+      // 4. INTERACTIVE 9-STATION CYBER-PHYSICAL FACTORY LINE (SVG)
+      // ======================================================================
+      const factoryViewport = document.getElementById("factory-viewport");
+      const fbId = document.getElementById("fb-id");
+      const fbCat = document.getElementById("fb-category");
+      const fbStatus = document.getElementById("fb-status");
+      const fbTitle = document.getElementById("fb-title");
+      const fbSummary = document.getElementById("fb-summary");
+      const fbMetric = document.getElementById("fb-metric");
+      const fbMetricLbl = document.getElementById("fb-metric-lbl");
+      const fbOpenBtn = document.getElementById("fb-open-btn");
+
+      let activeStation = 0;
+      let factoryRaf = null;
+      let factoryMode = null;
+
+      function selectStation(idx) {
+        activeStation = idx;
+        const p = PROJECTS[idx];
+        fbId.textContent = p.id;
+        fbCat.textContent = p.category;
+        fbStatus.textContent = p.status;
+        fbStatus.className = statusPillClass(p.statusType);
+        fbTitle.textContent = p.title;
+        fbSummary.textContent = p.summary;
+        fbMetric.textContent = p.metric;
+        fbMetricLbl.textContent = p.metricLabel;
+
+        factoryViewport.querySelectorAll(".factory-station").forEach((n, i) => {
+          n.classList.toggle("is-active", i === idx);
+          n.setAttribute("aria-pressed", String(i === idx));
+        });
+      }
+
+      fbOpenBtn.addEventListener("click", () => showCaseStudy(activeStation));
+
+      function svgNode(tag, attrs = {}) {
+        const n = document.createElementNS(SVG_NS, tag);
+        for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+        return n;
+      }
+
+      function renderFactory() {
+        const mobile = window.innerWidth < 768;
+        const mode = mobile ? "vertical" : "horizontal";
+        if (mode === factoryMode) return;
+        factoryMode = mode;
+
+        if (factoryRaf) {
+          cancelAnimationFrame(factoryRaf);
+          factoryRaf = null;
+        }
+        factoryViewport.innerHTML = "";
+
+        const count = PROJECTS.length;
+        let width, height, points, pathD;
+
+        if (!mobile) {
+          width = 1120;
+          height = 228;
+          const startX = 62;
+          const endX = 1058;
+          const y = 114;
+          const step = (endX - startX) / (count - 1);
+          points = PROJECTS.map((_, i) => ({ x: startX + i * step, y }));
+          pathD = `M ${startX} ${y} L ${endX} ${y}`;
+        } else {
+          width = 360;
+          const rowH = 78;
+          const topY = 40;
+          const x = 40;
+          height = topY * 2 + (count - 1) * rowH;
+          points = PROJECTS.map((_, i) => ({ x, y: topY + i * rowH }));
+          pathD = `M ${x} ${topY} L ${x} ${topY + (count - 1) * rowH}`;
+        }
+
+        const svg = svgNode("svg", {
+          class: "factory-svg",
+          viewBox: `0 0 ${width} ${height}`,
+          role: "group",
+          "aria-label": "Interactive 9-station cyber-physical factory line"
+        });
+
+        const trackBg = svgNode("path", { d: pathD, class: "factory-track-bg" });
+        const trackRail = svgNode("path", { d: pathD, class: "factory-track-rail" });
+        svg.append(trackBg, trackRail);
+
+        const packetLayer = svgNode("g", { "aria-hidden": "true" });
+        const packets = [];
+        const packetCount = 5;
+        for (let i = 0; i < packetCount; i++) {
+          const color = i % 2 === 0 ? "#22D3EE" : "#F59E0B";
+          const dot = svgNode("circle", { r: 4, fill: color });
+          packetLayer.appendChild(dot);
+          packets.push({ el: dot, offset: i / packetCount });
+        }
+        svg.appendChild(packetLayer);
+
+        PROJECTS.forEach((p, i) => {
+          const pt = points[i];
+          const g = svgNode("g", {
+            class: `factory-station station-${p.nodeType}${i === activeStation ? " is-active" : ""}`,
+            tabindex: "0",
+            role: "button",
+            "aria-label": `${p.id}: ${p.title}, ${p.metric}. Activate to open case study.`,
+            "aria-pressed": String(i === activeStation)
+          });
+
+          g.appendChild(svgNode("circle", { cx: pt.x, cy: pt.y, r: 22, fill: "transparent" }));
+          g.appendChild(svgNode("circle", { cx: pt.x, cy: pt.y, r: 14, class: "station-ring" }));
+          g.appendChild(svgNode("circle", { cx: pt.x, cy: pt.y, r: 5, class: "station-core" }));
+
+          if (!mobile) {
+            const above = i % 2 === 0;
+            const idY = above ? pt.y - 54 : pt.y + 34;
+            const nameY = above ? pt.y - 38 : pt.y + 50;
+            const metricY = above ? pt.y - 23 : pt.y + 65;
+
+            const t1 = svgNode("text", { x: pt.x, y: idY, "text-anchor": "middle", class: "station-id-text" });
+            t1.textContent = p.id;
+            const t2 = svgNode("text", { x: pt.x, y: nameY, "text-anchor": "middle", class: "station-name-text" });
+            t2.textContent = p.short_title;
+            const t3 = svgNode("text", { x: pt.x, y: metricY, "text-anchor": "middle", class: "station-metric-text" });
+            t3.textContent = p.metric;
+            g.append(t1, t2, t3);
+          } else {
+            const tx = pt.x + 30;
+            const t1 = svgNode("text", { x: tx, y: pt.y - 11, class: "station-id-text" });
+            t1.textContent = `${p.id} · ${p.status}`;
+            const t2 = svgNode("text", { x: tx, y: pt.y + 6, class: "station-name-text" });
+            t2.textContent = p.title;
+            const t3 = svgNode("text", { x: tx, y: pt.y + 22, class: "station-metric-text" });
+            t3.textContent = p.metric;
+            g.append(t1, t2, t3);
+          }
+
+          g.addEventListener("mouseenter", () => selectStation(i));
+          g.addEventListener("focus", () => selectStation(i));
+          g.addEventListener("click", () => {
+            if (isTouch() && activeStation !== i) {
+              selectStation(i);
+              return;
+            }
+            showCaseStudy(i);
+          });
+          g.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              showCaseStudy(i);
+            } else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+              e.preventDefault();
+              factoryViewport.querySelectorAll(".factory-station")[(i + 1) % count].focus();
+            } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+              e.preventDefault();
+              factoryViewport.querySelectorAll(".factory-station")[(i - 1 + count) % count].focus();
+            }
+          });
+          svg.appendChild(g);
+        });
+
+        factoryViewport.appendChild(svg);
+
+        const totalLen = trackBg.getTotalLength();
+        function positionPackets(progress) {
+          packets.forEach((pkt) => {
+            const t = (progress + pkt.offset) % 1;
+            const pos = trackBg.getPointAtLength(t * totalLen);
+            pkt.el.setAttribute("cx", pos.x);
+            pkt.el.setAttribute("cy", pos.y);
+          });
+        }
+
+        if (reducedMotion.matches) {
+          positionPackets(0.1);
+        } else {
+          const duration = 11000;
+          let start = null;
+          function tick(ts) {
+            if (!start) start = ts;
+            positionPackets(((ts - start) % duration) / duration);
+            factoryRaf = requestAnimationFrame(tick);
+          }
+          factoryRaf = requestAnimationFrame(tick);
+        }
+      }
+
+      renderFactory();
+      selectStation(0);
+
+      // ======================================================================
+      // 5. PROJECT SHOWCASE GRID, FILTERING & SPOTLIGHT EFFECT
+      // ======================================================================
+      const projectsGrid = document.getElementById("projects-grid");
+      const resumeProjList = document.getElementById("resume-proj-list");
+
+      PROJECTS.forEach((p, idx) => {
+        const card = document.createElement("article");
+        card.className = "project-card";
+        card.dataset.filter = p.filter;
+
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+          card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+        });
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "project-card-btn";
+        btn.addEventListener("click", () => showCaseStudy(idx));
+        btn.innerHTML = `
+          <div class="card-top-row mono">
+            <span class="cyan">${p.id} · ${p.category}</span>
+            <span class="${statusPillClass(p.statusType)}">${p.status}</span>
+          </div>
+          <h3 class="card-title">${p.title}</h3>
+          <p class="card-metric">${p.metric}</p>
+          <p class="card-summary">${p.summary}</p>
+          <ul class="tag-row" aria-label="Technologies">
+            ${p.tags.map((t) => `<li>${t}</li>`).join("")}
+          </ul>
+        `;
+        card.appendChild(btn);
+        projectsGrid.appendChild(card);
+
+        // Resume Project Row
+        const rCard = document.createElement("div");
+        rCard.className = "glass-panel";
+        rCard.innerHTML = `
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
+            <strong class="display">${p.id}: ${p.title}</strong>
+            <span class="mono amber" style="font-size:0.84rem;">${p.metric}</span>
+          </div>
+          <p class="muted" style="margin:0.4rem 0 0; font-size:0.9rem;">${p.summary}</p>
+        `;
+        resumeProjList.appendChild(rCard);
+      });
+
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const sel = btn.dataset.filter;
+          filterBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          projectsGrid.querySelectorAll(".project-card").forEach((c) => {
+            c.classList.toggle("is-hidden", !(sel === "all" || c.dataset.filter === sel));
+          });
+        });
+      });
+
+      // ======================================================================
+      // 6. EXPERIENCE TIMELINE & RESUME EXPERIENCE
+      // ======================================================================
+      const expTimeline = document.getElementById("experience-timeline");
+      const resumeExpList = document.getElementById("resume-exp-list");
+
+      EXPERIENCE.forEach((item) => {
+        const periodColor = item.domain === "industrial" ? "amber" : item.domain === "mentor" ? "violet" : "cyan";
+        const card = document.createElement("article");
+        card.className = `timeline-card domain-${item.domain}`;
+        card.innerHTML = `
+          <div>
+            <span class="tl-period mono ${periodColor}">${item.period}</span>
+            <span class="tl-org mono">${item.org}</span>
+          </div>
+          <div>
+            <h3 class="tl-role">${item.role}</h3>
+            <p class="tl-desc">${item.desc}</p>
+          </div>
+        `;
+        expTimeline.appendChild(card);
+
+        const rItem = document.createElement("div");
+        rItem.className = "glass-panel";
+        rItem.innerHTML = `
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
+            <strong class="display">${item.role} | ${item.org}</strong>
+            <span class="mono muted" style="font-size:0.8rem;">${item.period}</span>
+          </div>
+          <p class="muted" style="margin:0.4rem 0 0; font-size:0.9rem;">${item.desc}</p>
+        `;
+        resumeExpList.appendChild(rItem);
+      });
+
+      // ======================================================================
+      // 7. HERO CYBER-PHYSICAL SYSTEMS CANVAS
+      // ======================================================================
+      const canvas = document.getElementById("hero-canvas");
+      const ctx = canvas.getContext("2d");
+      let nodes = [];
+      let mouse = { x: -9999, y: -9999 };
+      let canvasRaf = null;
+
+      function initCanvas() {
+        const hero = document.getElementById("hero");
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = hero.clientWidth;
+        const h = hero.clientHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        // Tighter, more deliberate node density (~50% fewer nodes) and slower ambient drift
+        const count = Math.min(Math.max(Math.floor(w / 58), 11), 24);
+        nodes = Array.from({ length: count }, (_, i) => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.16,
+          vy: (Math.random() - 0.5) * 0.16,
+          r: Math.random() * 1.4 + 1.5,
+          isAmber: i % 2 === 0
+        }));
+
+        drawCanvas(w, h, false);
+        if (!reducedMotion.matches) {
+          if (canvasRaf) cancelAnimationFrame(canvasRaf);
+          const loop = () => {
+            drawCanvas(w, h, true);
+            canvasRaf = requestAnimationFrame(loop);
+          };
+          canvasRaf = requestAnimationFrame(loop);
+        }
+      }
+
+      function drawCanvas(w, h, animate) {
+        ctx.clearRect(0, 0, w, h);
+
+        if (animate) {
+          for (const n of nodes) {
+            n.x += n.vx;
+            n.y += n.vy;
+            if (n.x < 0 || n.x > w) n.vx *= -1;
+            if (n.y < 0 || n.y > h) n.vy *= -1;
+
+            // Softer mouse interaction radius and pull
+            const dx = mouse.x - n.x;
+            const dy = mouse.y - n.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 95 && dist > 1) {
+              n.x += (dx / dist) * 0.1;
+              n.y += (dy / dist) * 0.1;
+            }
+          }
+        }
+
+        // Tighter connection distance and lower edge opacity to keep foreground text clean
+        for (let i = 0; i < nodes.length; i++) {
+          for (let j = i + 1; j < nodes.length; j++) {
+            const a = nodes[i];
+            const b = nodes[j];
+            const d = Math.hypot(a.x - b.x, a.y - b.y);
+            if (d < 118) {
+              const alpha = (1 - d / 118) * 0.13;
+              ctx.strokeStyle = a.isAmber !== b.isAmber
+                ? `rgba(167, 139, 250, ${alpha})`
+                : a.isAmber
+                  ? `rgba(245, 158, 11, ${alpha})`
+                  : `rgba(34, 211, 238, ${alpha})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        for (const n of nodes) {
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = n.isAmber ? "rgba(245, 158, 11, 0.52)" : "rgba(34, 211, 238, 0.52)";
+          ctx.fill();
+        }
+      }
+
+      document.getElementById("hero").addEventListener("mousemove", (e) => {
+        const rect = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+      });
+      document.getElementById("hero").addEventListener("mouseleave", () => {
+        mouse.x = -9999;
+        mouse.y = -9999;
+      });
+
+      // ======================================================================
+      // 8. HERO 12.4 -> 0.08 COUNTDOWN, COPY EMAIL & COMMAND PALETTE (⌘K)
+      // ======================================================================
+      const cdEl = document.getElementById("hero-countdown");
+      if (cdEl && !reducedMotion.matches) {
+        const from = parseFloat(cdEl.dataset.from);
+        const to = parseFloat(cdEl.dataset.to);
+        const dur = 1250;
+        let t0 = null;
+        const tickCd = (ts) => {
+          if (!t0) t0 = ts;
+          const p = Math.min((ts - t0) / dur, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          cdEl.textContent = (from + (to - from) * eased).toFixed(2);
+          if (p < 1) requestAnimationFrame(tickCd);
+        };
+        cdEl.textContent = from.toFixed(2);
+        requestAnimationFrame(tickCd);
+      }
+
+      function copyEmailToClipboard() {
+        const email = "awoteduibrahim@gmail.com";
+        const statusEl = document.getElementById("copy-status");
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = email;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          statusEl.textContent = ok ? `Copied ${email} to clipboard.` : `Copy failed. Email: ${email}`;
+        } catch (err) {
+          statusEl.textContent = `Email: ${email}`;
+        }
+        setTimeout(() => { statusEl.textContent = ""; }, 3000);
+      }
+
+      document.getElementById("copy-email-btn").addEventListener("click", copyEmailToClipboard);
+
+      // Command Palette
+      const cmdOverlay = document.getElementById("cmd-overlay");
+      const cmdInput = document.getElementById("cmd-input");
+      const cmdList = document.getElementById("cmd-list");
+      let cmdSelected = 0;
+
+      const COMMANDS = [
+        { label: "Jump to Intersection Bridge", tag: "Section", run: () => showOverview("intersection") },
+        { label: "Jump to 9-Station Factory Line", tag: "Section", run: () => showOverview("factory-line") },
+        { label: "Jump to Project Showcase", tag: "Section", run: () => showOverview("projects") },
+        { label: "Jump to Experience Timeline", tag: "Section", run: () => showOverview("experience") },
+        { label: "Jump to Stack & Credentials", tag: "Section", run: () => showOverview("tooling") },
+        { label: "Open Printable Resume", tag: "View", run: showResume },
+        { label: "Copy Email (awoteduibrahim@gmail.com)", tag: "Action", run: () => { showOverview("contact"); copyEmailToClipboard(); } },
+        ...PROJECTS.map((p, idx) => ({
+          label: `${p.id}: ${p.title} (${p.metric})`,
+          tag: "Case Study",
+          run: () => showCaseStudy(idx)
+        }))
+      ];
+
+      let filteredCmds = COMMANDS;
+
+      function renderCmdList() {
+        const q = cmdInput.value.trim().toLowerCase();
+        filteredCmds = COMMANDS.filter((c) => c.label.toLowerCase().includes(q) || c.tag.toLowerCase().includes(q));
+        cmdSelected = 0;
+        cmdList.innerHTML = "";
+        filteredCmds.forEach((c, i) => {
+          const li = document.createElement("li");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `cmd-item-btn${i === 0 ? " is-selected" : ""}`;
+          btn.innerHTML = `<span>${c.label}</span><span class="cmd-item-tag">${c.tag}</span>`;
+          btn.addEventListener("click", () => {
+            closeCmd();
+            c.run();
+          });
+          li.appendChild(btn);
+          cmdList.appendChild(li);
+        });
+      }
+
+      function openCmd() {
+        cmdOverlay.classList.remove("hidden");
+        cmdInput.value = "";
+        renderCmdList();
+        cmdInput.focus();
+      }
+
+      function closeCmd() {
+        cmdOverlay.classList.add("hidden");
+      }
+
+      document.getElementById("cmd-open-btn").addEventListener("click", openCmd);
+      cmdOverlay.addEventListener("click", (e) => { if (e.target === cmdOverlay) closeCmd(); });
+      cmdInput.addEventListener("input", renderCmdList);
+
+      document.addEventListener("keydown", (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          if (cmdOverlay.classList.contains("hidden")) openCmd();
+          else closeCmd();
+        } else if (e.key === "Escape" && !cmdOverlay.classList.contains("hidden")) {
+          closeCmd();
+        } else if (!cmdOverlay.classList.contains("hidden")) {
+          const btns = cmdList.querySelectorAll(".cmd-item-btn");
+          if (btns.length === 0) return;
+          if (e.key === "ArrowDown") {
+            e.preventDefault();
+            cmdSelected = (cmdSelected + 1) % btns.length;
+            btns.forEach((b, i) => b.classList.toggle("is-selected", i === cmdSelected));
+            btns[cmdSelected].scrollIntoView({ block: "nearest" });
+          } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            cmdSelected = (cmdSelected - 1 + btns.length) % btns.length;
+            btns.forEach((b, i) => b.classList.toggle("is-selected", i === cmdSelected));
+            btns[cmdSelected].scrollIntoView({ block: "nearest" });
+          } else if (e.key === "Enter") {
+            e.preventDefault();
+            const chosen = filteredCmds[cmdSelected];
+            if (chosen) {
+              closeCmd();
+              chosen.run();
+            }
+          }
+        }
+      });
+
+      // Scroll-spy for floating nav
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            if (viewOverview.classList.contains("hidden")) return;
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) setActiveNav(entry.target.id);
+            });
+          },
+          { rootMargin: "-35% 0px -55% 0px" }
+        );
+        ["intersection", "factory-line", "projects", "experience", "tooling"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) io.observe(el);
+        });
+      }
+
+      // Initialize canvas on load & handle resize
+      window.addEventListener("load", initCanvas);
+      window.addEventListener("resize", () => {
+        initCanvas();
+        renderFactory();
+      });
+      reducedMotion.addEventListener("change", () => {
+        factoryMode = null;
+        renderFactory();
+        initCanvas();
+      });
+    })();
+  </script>
+</body>
+</html>
